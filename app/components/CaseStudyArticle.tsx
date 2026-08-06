@@ -1,52 +1,12 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getProject, caseStudyProjects } from "../../data/projects";
-import { SITE_NAME } from "../../lib/site";
-
-export function generateStaticParams() {
-  return caseStudyProjects().map((p) => ({ slug: p.slug }));
-}
-
-export function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Metadata {
-  const project = getProject(params.slug);
-  if (!project) return {};
-
-  const title = `${project.name} — ${SITE_NAME}`;
-  return {
-    title,
-    description: project.description,
-    alternates: { canonical: `/work/${project.slug}/` },
-    openGraph: {
-      title,
-      description: project.description,
-      url: `/work/${project.slug}/`,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: project.description,
-    },
-  };
-}
+import type { Project } from "../data/projects";
 
 const MONO = { fontFamily: "var(--font-jetbrains), monospace" } as const;
 const DISPLAY = { fontFamily: "var(--font-syne), sans-serif" } as const;
 
-export default function CaseStudyPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const project = getProject(params.slug);
-  if (!project?.caseStudy) notFound();
-
+export default function CaseStudyArticle({ project }: { project: Project }) {
   const cs = project.caseStudy;
+  if (!cs) return null;
 
   return (
     <main className="relative min-h-screen">
