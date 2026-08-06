@@ -12,7 +12,7 @@
 
 - **Node v22.19.0, Next.js 14.2.5.** Do not upgrade either.
 - **`next.config.js` sets `output: "export"`.** No route handlers, no server actions, no middleware, no runtime image optimization. Everything prerenders at build time.
-- **Do not commit.** The user's global CLAUDE.md forbids committing unless they explicitly ask. Each task ends at "verify"; staging and commit messages are provided for when they give the go-ahead.
+- **Commit each task on `main`.** The user gave explicit consent for this run. Each task ends with a commit using the conventional-commit message supplied in its final step. Never add `Co-authored-by`, `Authored-by`, or any AI attribution line to a commit message.
 - **No test framework exists in this repo** (no `test` script, no jest/vitest). The verification cycle for every task is `npm run build` plus a concrete assertion against `out/` or the compiled CSS/HTML. Every task states the exact command and the exact expected output. Do not add a test framework — it is out of scope.
 - **Site URL is `https://comfort-portfolio-one.vercel.app`** (no trailing slash in the constant).
 - **PVMS client stays anonymised.** Use "a Johannesburg-based commercial property valuation firm with a 50-year history". Never write the client's registered company name or its acronym in any site-facing file.
@@ -238,12 +238,11 @@ grep -c "application/ld+json" out/index.html
 
 Expected: both files listed, an icon file found, and `1` for the JSON-LD count.
 
-- [ ] **Step 7: Stage (do not commit without user approval)**
+- [ ] **Step 7: Commit**
 
 ```bash
 git add app/lib/site.ts app/icon.tsx app/sitemap.ts app/robots.ts app/layout.tsx
-# Commit message for when the user approves:
-# feat: add site metadata foundation — metadataBase, favicon, sitemap, robots, JSON-LD
+git commit -m "feat: add site metadata foundation — metadataBase, favicon, sitemap, robots, JSON-LD"
 ```
 
 ---
@@ -376,11 +375,11 @@ Run: `grep -o 'og:image[^>]*' out/index.html | head -5`
 Expected: contains `https://comfort-portfolio-one.vercel.app/opengraph-image`.
 If it shows `localhost:3000`, Task 1's `metadataBase` was not applied — fix that first.
 
-- [ ] **Step 4: Stage**
+- [ ] **Step 4: Commit**
 
 ```bash
 git add app/opengraph-image.tsx
-# feat: add site-wide Open Graph share image
+git commit -m "feat: add site-wide Open Graph share image"
 ```
 
 ---
@@ -525,11 +524,11 @@ grep -o "__Syne[^\"' ]*" out/index.html | head -1
 Expected: a generated class or family name containing `__Syne`. If this returns nothing,
 the `syne.variable` class was not applied to `<html>` in Step 2 — fix before continuing.
 
-- [ ] **Step 9: Stage**
+- [ ] **Step 9: Commit**
 
 ```bash
 git add app/layout.tsx app/globals.css app/sections app/components
-# perf: self-host fonts via next/font and repoint inline styles at CSS variables
+git commit -m "perf: self-host fonts via next/font and repoint inline styles at CSS variables"
 ```
 
 ---
@@ -675,11 +674,11 @@ grep -c "pointer: fine" out/_next/static/css/*.css
 
 Expected: all three counts greater than `0`.
 
-- [ ] **Step 8: Stage**
+- [ ] **Step 8: Commit**
 
 ```bash
 git add app/globals.css app/page.tsx
-# fix: restore grain keyframe, add reduced-motion support, scope cursor:none, make reveals fail-visible
+git commit -m "fix: restore grain keyframe, add reduced-motion support, scope cursor:none, make reveals fail-visible"
 ```
 
 ---
@@ -809,11 +808,11 @@ Run: `npm run build`
 
 Expected: succeeds with no TypeScript errors.
 
-- [ ] **Step 4: Stage**
+- [ ] **Step 4: Commit**
 
 ```bash
 git add app/components/Cursor.tsx app/sections/Projects.tsx app/components/Nav.tsx
-# fix: guard custom cursor on touch/reduced-motion and fix rAF + listener leaks
+git commit -m "fix: guard custom cursor on touch/reduced-motion and fix rAF + listener leaks"
 ```
 
 ---
@@ -948,11 +947,11 @@ done
 
 Expected: every line reports a count of at least `1`.
 
-- [ ] **Step 5: Stage**
+- [ ] **Step 5: Commit**
 
 ```bash
 git add app/data/projects.ts app/sections/Projects.tsx
-# refactor: extract project content into app/data/projects.ts
+git commit -m "refactor: extract project content into app/data/projects.ts"
 ```
 
 ---
@@ -1148,7 +1147,7 @@ Expected: succeeds. (Nothing renders the case studies yet — that is Task 8.)
 
 ```bash
 git add app/data/projects.ts
-# content: add case studies for PVMS, Ignacheck, and DominionDesk Core
+git commit -m "content: add case studies for PVMS, Ignacheck, and DominionDesk Core"
 ```
 
 ---
@@ -1475,11 +1474,11 @@ Run: `grep -c "/work/" out/sitemap.xml`
 
 Expected: `3`
 
-- [ ] **Step 7: Stage**
+- [ ] **Step 7: Commit**
 
 ```bash
 git add app/work app/sitemap.ts
-# feat: add statically generated case study pages at /work/[slug]
+git commit -m "feat: add statically generated case study pages at /work/[slug]"
 ```
 
 ---
@@ -1624,11 +1623,11 @@ Run: `grep -o 'og:image" content="[^"]*"' out/work/pvms/index.html`
 
 Expected: contains `https://comfort-portfolio-one.vercel.app/work/pvms/opengraph-image`.
 
-- [ ] **Step 4: Stage**
+- [ ] **Step 4: Commit**
 
 ```bash
 git add app/work/[slug]/opengraph-image.tsx
-# feat: add per-case-study Open Graph images
+git commit -m "feat: add per-case-study Open Graph images"
 ```
 
 ---
@@ -1713,11 +1712,11 @@ Run: `ls out/work/pvms/index.html out/work/ignacheck/index.html out/work/dominio
 
 Expected: all three listed, no errors.
 
-- [ ] **Step 6: Stage**
+- [ ] **Step 6: Commit**
 
 ```bash
 git add app/sections/Projects.tsx
-# feat: link project cards to their case studies
+git commit -m "feat: link project cards to their case studies"
 ```
 
 ---
@@ -1859,11 +1858,11 @@ echo "--- client name leak ---" && (grep -ric "<client-name-pattern>" out/ | gre
 Expected: three route directories; `4` OG images (one site-wide + three case studies);
 `0` Google Fonts references; `1` grain keyframe; `CLEAN`.
 
-- [ ] **Step 9: Stage**
+- [ ] **Step 9: Commit**
 
 ```bash
 git add app/sections/Hero.tsx app/sections/About.tsx app/components/Nav.tsx
-# feat: lead positioning with compliance/AI work, correct stats, add menu ARIA state
+git commit -m "feat: lead positioning with compliance/AI work, correct stats, add menu ARIA state"
 ```
 
 ---
