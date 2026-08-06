@@ -27,10 +27,10 @@ const projects = [
   {
     number: "03",
     name: "DominionDesk Core",
-    tagline: "Personal Finance & Budgeting Tracker",
+    tagline: "AI-Powered Personal Finance Dashboard",
     description:
-      "A personal finance tracker built to help individuals take control of their money. Features budget planning, expense categorisation, income tracking, and visual spending insights. Designed around real-world budgeting workflows with a clean, fast interface powered by Next.js.",
-    stack: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+      "A mobile-first personal finance dashboard covering expense tracking, recurring obligations, debt payoff progress, and multiple income sources. Features an AI receipt scanner that extracts store, date, and totals from a photo, personalized AI spending insights, a free cash flow calculator, and PWA support for home-screen installation. Built with Next.js 16, Prisma, and the Anthropic Claude API.",
+    stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "NextAuth.js", "Anthropic Claude API"],
     status: "Personal Project",
     highlight: false,
     links: { live: "https://core.dominiondesk.com/" },
@@ -70,25 +70,25 @@ const projects = [
   },
   {
     number: "07",
-    name: "iRainbow Education Platform",
-    tagline: "Offline Learning for Grades 0–7",
+    name: "Property Valuation Management System",
+    tagline: "Purpose-Built Valuation Database & Import Platform",
     description:
-      "A full-stack educational platform designed for South African primary school learners with unreliable connectivity. Features offline-first PWA capabilities, teacher dashboards, and student progress tracking. Adopted by numerous learners across multiple schools.",
-    stack: [".NET Core", "Angular", "PWA", "SQL Server", "Service Workers"],
-    status: "Live",
+      "Built for a Johannesburg-based commercial property valuation firm with a 50-year history, replacing their SaaS-based property database. Features a normalised, year-based valuation model, a ~70-parameter advanced search over the property register, a five-format Excel import engine with dry-run validation and live SignalR progress, role-based access control, and a field-level audit trail. Designed, built, and deployed solo to the client's own Windows Server.",
+    stack: ["Angular 19", ".NET 9", "SQL Server", "SignalR", "Clean Architecture", "CQRS"],
+    status: "Delivered",
     highlight: false,
-    links: {},
+    links: { live: "https://app.bvwt.co.za" },
   },
   {
     number: "08",
-    name: "TRX BOM Upload Client",
-    tagline: "Enterprise Bill of Materials Processing",
+    name: "MelCrochet",
+    tagline: "Handmade Crochet E-Commerce Storefront",
     description:
-      "Built for procurement teams at Luna Software Solutions. Users upload CSV/Excel BOM files, the system queries the Mouser API for real-time product pricing and availability, calculates markups, generates PDF quotes, and dispatches them via email. Features real-time progress tracking via SignalR, JWT authentication, and an admin dashboard.",
-    stack: [".NET 9", "SignalR", "JWT", "Mouser API", "SQL Server", "Angular"],
+      "A custom storefront and admin platform built for a handmade crochet business. Features a product catalogue with image galleries, and an admin dashboard for uploading and managing products, images, and inventory without touching code. Built full-stack with Next.js and a PostgreSQL backend, deployed live at melcrochet.co.za.",
+    stack: ["Next.js", "React", "PostgreSQL", "Tailwind CSS"],
     status: "Live",
     highlight: false,
-    links: {},
+    links: { live: "https://melcrochet.co.za" },
   },
 ];
 
@@ -119,7 +119,7 @@ export default function Projects() {
             className="font-display"
             style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
           >
-            Things I&apos;ve
+            Things I have
             <span className="text-accent"> shipped.</span>
           </h2>
           <a

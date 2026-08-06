@@ -12,9 +12,12 @@ const experiences = [
       "Managed AWS deployments: S3, Elastic Beanstalk, CloudFormation, Lambda functions.",
       "Improved database performance by 25% through query optimization and indexing strategies.",
       "Developed full-stack iRainbow educational platform for Grades 0–7 with offline capabilities across multiple schools.",
+      "Building a microservices compliance platform on the latest .NET, integrating with Home Affairs, local and international company registries, and OpenSanctions to power AI-driven compliance screening on companies and persons of interest, deployed via containerized services on AWS ECS.",
+      "Contributing to a KYC platform upgrade for a tier-1 Nigerian bank client, alongside maintaining their transaction-monitoring compliance platform.",
+      "Using Claude (Anthropic) as part of the daily development workflow to write cleaner, more maintainable code.",
       "Mentored junior developers and led Angular candidate technical assessments.",
     ],
-    stack: [".NET 9", "Angular", "SignalR", "AWS", "SQL Server", "Sage Pastel"],
+    stack: [".NET 9", "Microservices", "AWS ECS", "Angular", "SignalR", "SQL Server", "OpenSanctions API", "Sage Pastel"],
   },
   {
     role: "Software Developer",
