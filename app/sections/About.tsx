@@ -6,7 +6,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Label */}
         <div className="reveal flex items-center gap-3 mb-16">
-          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
             01 / About
           </span>
           <span className="block flex-1 max-w-xs h-px bg-border" />
@@ -17,7 +17,7 @@ export default function About() {
           <div className="reveal">
             <h2
               className="font-display mb-8"
-              style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 1.05 }}
+              style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 1.05 }}
             >
               Engineering
               <span className="block text-accent">solutions</span>
@@ -48,7 +48,7 @@ export default function About() {
                 <span
                   key={tag}
                   className="font-mono text-xs text-accent border border-accent/30 bg-accent/5 px-3 py-1.5 tracking-wide"
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
                 >
                   {tag}
                 </span>
@@ -66,13 +66,13 @@ export default function About() {
               <div className="bg-surface border border-border p-8 space-y-6">
                 <div
                   className="font-display text-5xl font-800 text-bg w-16 h-16 flex items-center justify-center bg-accent"
-                  style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800 }}
+                  style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800 }}
                 >
                   CN
                 </div>
 
                 <div>
-                  <div className="font-display text-xl font-700 text-text mb-1" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700 }}>
+                  <div className="font-display text-xl font-700 text-text mb-1" style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700 }}>
                     Comfort Nyatsine
                   </div>
                   <div className="font-body text-sm text-muted">Senior Full Stack Developer</div>
@@ -87,7 +87,7 @@ export default function About() {
                     { label: "Graduated", value: "Midlands State University, 2017" },
                   ].map((item) => (
                     <div key={item.label} className="flex flex-col">
-                      <span className="font-mono text-xs text-muted/60 uppercase tracking-widest" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                      <span className="font-mono text-xs text-muted/60 uppercase tracking-widest" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                         {item.label}
                       </span>
                       <span className="font-body text-sm text-text/80">{item.value}</span>
@@ -98,7 +98,7 @@ export default function About() {
                 <a
                   href="mailto:comfynyatsine@gmail.com"
                   className="flex items-center justify-center gap-2 w-full bg-accent text-bg py-3 font-display text-sm font-700 hover:bg-text transition-colors"
-                  style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700 }}
+                  style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700 }}
                 >
                   Get In Touch →
                 </a>

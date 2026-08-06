@@ -108,7 +108,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Label */}
         <div className="reveal flex items-center gap-3 mb-16">
-          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
             04 / Projects
           </span>
           <span className="block flex-1 max-w-xs h-px bg-border" />
@@ -117,7 +117,7 @@ export default function Projects() {
         <div className="reveal mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <h2
             className="font-display"
-            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
+            style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
           >
             Things I have
             <span className="text-accent"> shipped.</span>
@@ -127,7 +127,7 @@ export default function Projects() {
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-sm text-muted hover:text-accent transition-colors flex items-center gap-2"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
           >
             github.com/comfie →
           </a>
@@ -147,22 +147,22 @@ export default function Projects() {
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
               <div>
                 <div className="flex items-center gap-4 mb-3">
-                  <span className="font-mono text-xs text-accent/50" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <span className="font-mono text-xs text-accent/50" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                     {projects[0].number}
                   </span>
                   <span
                     className={`font-mono text-xs px-2.5 py-1 border ${statusColor[projects[0].status]}`}
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
                   >
                     {projects[0].status}
                   </span>
-                  <span className="font-mono text-xs text-accent/30 border border-accent/20 px-2 py-0.5" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <span className="font-mono text-xs text-accent/30 border border-accent/20 px-2 py-0.5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                     ★ Featured
                   </span>
                 </div>
                 <h3
                   className="font-display text-4xl font-800 text-text mb-1"
-                  style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800 }}
+                  style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800 }}
                 >
                   {projects[0].name}
                 </h3>
@@ -179,7 +179,7 @@ export default function Projects() {
                 <span
                   key={s}
                   className="font-mono text-xs text-accent/70 border border-accent/20 bg-accent/5 px-2.5 py-1"
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
                 >
                   {s}
                 </span>
@@ -201,23 +201,23 @@ export default function Projects() {
               <div className="absolute inset-0 bg-gradient-to-br from-accent/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
               <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs text-muted/40" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                <span className="font-mono text-xs text-muted/40" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                   {project.number}
                 </span>
                 <div className="flex items-center gap-2">
                   {project.highlight && (
-                    <span className="font-mono text-xs text-accent/30 border border-accent/20 px-2 py-0.5" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                    <span className="font-mono text-xs text-accent/30 border border-accent/20 px-2 py-0.5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                       ★ Featured
                     </span>
                   )}
                   <span
                     className={`font-mono text-xs px-2 py-0.5 border ${statusColor[project.status]}`}
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
                   >
                     {project.status}
                   </span>
                   {project.links.live && project.status !== "Live" && (
-                    <span className="font-mono text-xs px-2 py-0.5 border text-green-400 border-green-400/30 bg-green-400/5" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                    <span className="font-mono text-xs px-2 py-0.5 border text-green-400 border-green-400/30 bg-green-400/5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                       Live
                     </span>
                   )}
@@ -226,7 +226,7 @@ export default function Projects() {
 
               <h3
                 className="font-display text-xl font-700 text-text mb-1 group-hover:text-accent transition-colors"
-                style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700 }}
+                style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700 }}
               >
                 {project.name}
               </h3>
@@ -240,13 +240,13 @@ export default function Projects() {
                   <span
                     key={s}
                     className="font-mono text-xs text-text/40 bg-dim px-2 py-0.5"
-                    style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                    style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
                   >
                     {s}
                   </span>
                 ))}
                 {project.stack.length > 4 && (
-                  <span className="font-mono text-xs text-muted/40 px-2 py-0.5" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <span className="font-mono text-xs text-muted/40 px-2 py-0.5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                     +{project.stack.length - 4} more
                   </span>
                 )}
@@ -257,7 +257,7 @@ export default function Projects() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-mono text-xs text-green-400 hover:text-green-300 transition-colors"
-                  style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                  style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
                 >
                   ↗ View Live
                 </a>

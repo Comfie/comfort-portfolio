@@ -77,7 +77,7 @@ export default function Hero() {
           <span className="block w-8 h-px bg-accent" />
           <span
             className="font-mono text-xs text-accent tracking-widest uppercase"
-            style={{ fontFamily: "JetBrains Mono, monospace" }}
+            style={{ fontFamily: "var(--font-jetbrains), monospace" }}
           >
             Available for opportunities
           </span>
@@ -88,7 +88,7 @@ export default function Hero() {
         <h1
           className="font-display mb-2"
           style={{
-            fontFamily: "Syne, sans-serif",
+            fontFamily: "var(--font-syne), sans-serif",
             opacity: visible ? 1 : 0,
             transform: visible ? "translateY(0)" : "translateY(30px)",
             transition: "all 0.7s ease 0.2s",
@@ -125,13 +125,13 @@ export default function Hero() {
         >
           <span
             className="font-mono text-accent text-sm tracking-wider"
-            style={{ fontFamily: "JetBrains Mono, monospace" }}
+            style={{ fontFamily: "var(--font-jetbrains), monospace" }}
           >
             &gt;_
           </span>
           <span
             className="font-display text-2xl md:text-3xl text-text/80"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 500, minWidth: "280px" }}
+            style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 500, minWidth: "280px" }}
           >
             {displayText}
             <span className="inline-block w-0.5 h-7 bg-accent ml-1 animate-pulse" />
@@ -166,7 +166,7 @@ export default function Hero() {
           <a
             href="#projects"
             className="group flex items-center gap-3 bg-accent text-bg px-7 py-4 font-display font-700 text-sm tracking-wide hover:bg-text transition-all duration-300"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 700 }}
+            style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700 }}
           >
             View My Work
             <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
@@ -176,7 +176,7 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 border border-border text-text px-7 py-4 font-display text-sm tracking-wide hover:border-accent hover:text-accent transition-all duration-300"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 500 }}
+            style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 500 }}
           >
             LinkedIn Profile
           </a>
@@ -185,7 +185,7 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 border border-border text-text px-7 py-4 font-display text-sm tracking-wide hover:border-accent hover:text-accent transition-all duration-300"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 500 }}
+            style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 500 }}
           >
             GitHub
           </a>
@@ -193,7 +193,7 @@ export default function Hero() {
             href="/Comfort_Nyatsine_CV.pdf"
             download
             className="group flex items-center gap-3 border border-accent text-accent px-7 py-4 font-display text-sm tracking-wide hover:bg-accent hover:text-bg transition-all duration-300"
-            style={{ fontFamily: "Syne, sans-serif", fontWeight: 500 }}
+            style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 500 }}
           >
             Download CV
             <span className="group-hover:translate-y-0.5 transition-transform duration-200">↓</span>
@@ -217,7 +217,7 @@ export default function Hero() {
             <div key={stat.label} className="group">
               <div
                 className="font-display text-4xl md:text-5xl font-800 text-accent mb-1 group-hover:scale-110 transition-transform origin-left"
-                style={{ fontFamily: "Syne, sans-serif", fontWeight: 800 }}
+                style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 800 }}
               >
                 {stat.value}
               </div>
@@ -231,7 +231,7 @@ export default function Hero() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-        <span className="font-mono text-xs text-muted tracking-widest" style={{ fontFamily: 'JetBrains Mono, monospace' }}>scroll</span>
+        <span className="font-mono text-xs text-muted tracking-widest" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>scroll</span>
         <div className="w-px h-12 bg-gradient-to-b from-muted/50 to-transparent" />
       </div>
     </section>

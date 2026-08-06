@@ -50,7 +50,7 @@ export default function Nav() {
           <a
             href="mailto:comfynyatsine@gmail.com"
             className="font-display text-sm font-600 bg-accent text-bg px-5 py-2.5 rounded-sm hover:bg-accent/90 transition-all hover:scale-105"
-            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 600 }}
+            style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 600 }}
           >
             Hire Me
           </a>
@@ -88,7 +88,7 @@ export default function Nav() {
           <a
             href="mailto:comfynyatsine@gmail.com"
             className="mt-4 font-display text-sm font-600 bg-accent text-bg px-5 py-3 text-center rounded-sm"
-            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 600 }}
+            style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 600 }}
           >
             Hire Me
           </a>

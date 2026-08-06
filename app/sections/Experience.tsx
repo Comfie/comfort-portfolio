@@ -53,7 +53,7 @@ export default function Experience() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Label */}
         <div className="reveal flex items-center gap-3 mb-16">
-          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
             03 / Experience
           </span>
           <span className="block flex-1 max-w-xs h-px bg-border" />
@@ -62,7 +62,7 @@ export default function Experience() {
         <div className="reveal mb-16">
           <h2
             className="font-display"
-            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
+            style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
           >
             7 years of
             <span className="text-accent"> building.</span>
@@ -81,14 +81,14 @@ export default function Experience() {
                 <div className="md:pr-10 md:text-right">
                   <div
                     className="font-display font-700 text-text mb-1 text-lg"
-                    style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700 }}
+                    style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700 }}
                   >
                     {exp.company}
                   </div>
-                  <div className="font-mono text-xs text-muted tracking-wide" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <div className="font-mono text-xs text-muted tracking-wide" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                     {exp.period}
                   </div>
-                  <div className="font-mono text-xs text-accent/60 tracking-wide mt-1" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                  <div className="font-mono text-xs text-accent/60 tracking-wide mt-1" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
                     {exp.type}
                   </div>
                 </div>
@@ -103,7 +103,7 @@ export default function Experience() {
                   <div className="mb-4">
                     <span
                       className="font-display font-700 text-accent text-xl"
-                      style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700 }}
+                      style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700 }}
                     >
                       {exp.role}
                     </span>
@@ -123,7 +123,7 @@ export default function Experience() {
                       <span
                         key={s}
                         className="font-mono text-xs text-accent/70 border border-accent/20 bg-accent/5 px-2.5 py-1"
-                        style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                        style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
                       >
                         {s}
                       </span>

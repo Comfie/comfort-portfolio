@@ -37,7 +37,7 @@ export default function TechStack() {
       <div className="max-w-7xl mx-auto px-6">
         {/* Label */}
         <div className="reveal flex items-center gap-3 mb-16">
-          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
             02 / Tech Stack
           </span>
           <span className="block flex-1 max-w-xs h-px bg-border" />
@@ -46,7 +46,7 @@ export default function TechStack() {
         <div className="reveal mb-12">
           <h2
             className="font-display"
-            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
+            style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
           >
             Tools of the trade.
           </h2>
@@ -61,7 +61,7 @@ export default function TechStack() {
             >
               <div
                 className="font-mono text-xs text-accent tracking-widest uppercase mb-4"
-                style={{ fontFamily: 'JetBrains Mono, monospace' }}
+                style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
               >
                 {group.label}
               </div>
@@ -87,7 +87,7 @@ export default function TechStack() {
             <span key={i} className="flex items-center gap-6 mx-6">
               <span
                 className="font-display text-sm font-600 text-muted/60 whitespace-nowrap"
-                style={{ fontFamily: 'Syne, sans-serif', fontWeight: 600 }}
+                style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 600 }}
               >
                 {item}
               </span>

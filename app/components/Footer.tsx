@@ -5,11 +5,11 @@ export default function Footer() {
         <div className="flex items-center gap-2">
           <span
             className="font-display font-800 text-text"
-            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800 }}
+            style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800 }}
           >
             CN
           </span>
-          <span className="text-accent font-display font-800" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800 }}>.</span>
+          <span className="text-accent font-display font-800" style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800 }}>.</span>
           <span className="font-body text-xs text-muted ml-2">
             Comfort Nyatsine — Senior Full Stack Developer
           </span>
@@ -21,7 +21,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-xs text-muted hover:text-accent transition-colors"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
           >
             GitHub
           </a>
@@ -30,14 +30,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono text-xs text-muted hover:text-accent transition-colors"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
           >
             LinkedIn
           </a>
           <a
             href="mailto:comfynyatsine@gmail.com"
             className="font-mono text-xs text-muted hover:text-accent transition-colors"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
           >
             Email
           </a>
@@ -45,7 +45,7 @@ export default function Footer() {
 
         <div
           className="font-mono text-xs text-muted/50"
-          style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
         >
           © {new Date().getFullYear()} — Built with Next.js
         </div>
