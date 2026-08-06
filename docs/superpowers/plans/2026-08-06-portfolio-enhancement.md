@@ -1485,6 +1485,15 @@ git commit -m "feat: add statically generated case study pages at /work/[slug]"
 
 ### Task 9: Per-case-study Open Graph images
 
+> **SUPERSEDED DURING EXECUTION.** The approach below does not build: on Next.js
+> 14.2.5 with `output: "export"`, an `opengraph-image.tsx` inside a dynamic
+> segment fails with *"missing generateStaticParams()"* even when that export is
+> present, because Next's loader strips it first. This was reproduced directly.
+> The route was instead converted into three static routes (`app/work/pvms/`,
+> `app/work/ignacheck/`, `app/work/dominiondesk-core/`) sharing one
+> `CaseStudyArticle` component, each with its own OG image. Public URLs are
+> unchanged. See `.superpowers/sdd/.../task-9-brief.md` for what was actually built.
+
 So a link to a specific case study previews with that project's name, not the generic card.
 
 **Files:**
