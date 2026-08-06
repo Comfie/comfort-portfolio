@@ -283,6 +283,26 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+/**
+ * Slugs that have a hand-written route directory at `app/work/<slug>/`.
+ * Adding a `caseStudy` to a project ALSO requires creating that directory —
+ * otherwise its card link and sitemap entry both 404. This list is the guard.
+ */
+export const CASE_STUDY_SLUGS = ["ignacheck", "dominiondesk-core", "pvms"] as const;
+
 export function caseStudyProjects(): Project[] {
-  return projects.filter((p) => p.caseStudy);
+  const withCaseStudy = projects.filter((p) => p.caseStudy);
+
+  const missingRoute = withCaseStudy
+    .map((p) => p.slug)
+    .filter((slug) => !CASE_STUDY_SLUGS.includes(slug as (typeof CASE_STUDY_SLUGS)[number]));
+
+  if (missingRoute.length > 0) {
+    throw new Error(
+      `Project(s) [${missingRoute.join(", ")}] have a caseStudy but no route directory. ` +
+        `Create app/work/<slug>/page.tsx and add the slug to CASE_STUDY_SLUGS in app/data/projects.ts.`
+    );
+  }
+
+  return withCaseStudy;
 }

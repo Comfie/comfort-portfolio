@@ -74,7 +74,7 @@ export default function Nav() {
       <div
         id="mobile-menu"
         className={`md:hidden absolute top-full left-0 right-0 bg-bg border-b border-border transition-all duration-300 ${
-          menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
+          menuOpen ? "visible opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-4 pointer-events-none"
         }`}
       >
         <nav className="flex flex-col gap-0 px-6 py-4">

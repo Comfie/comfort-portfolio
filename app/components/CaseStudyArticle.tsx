@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Cursor from "./Cursor";
 import type { Project } from "../data/projects";
 
 const MONO = { fontFamily: "var(--font-jetbrains), monospace" } as const;
@@ -10,6 +11,7 @@ export default function CaseStudyArticle({ project }: { project: Project }) {
 
   return (
     <main className="relative min-h-screen">
+      <Cursor />
       <div className="orb w-96 h-96 bg-accent/6 top-0 right-0" />
 
       <article className="max-w-4xl mx-auto px-6 pt-32 pb-24">
