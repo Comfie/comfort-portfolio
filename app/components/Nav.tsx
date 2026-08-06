@@ -61,6 +61,8 @@ export default function Nav() {
           className="md:hidden flex flex-col gap-1.5"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           <span className={`block h-px w-6 bg-text transition-transform duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
           <span className={`block h-px w-6 bg-text transition-opacity duration-300 ${menuOpen ? "opacity-0" : ""}`} />
@@ -70,6 +72,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-menu"
         className={`md:hidden absolute top-full left-0 right-0 bg-bg border-b border-border transition-all duration-300 ${
           menuOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
         }`}

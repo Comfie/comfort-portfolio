@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 const roles = [
   "Full Stack Engineer",
   ".NET Architect",
+  "Compliance Platform Engineer",
+  "AI Integration Engineer",
   "Angular Specialist",
-  "Flutter Developer",
   "Cloud Engineer",
 ];
 
@@ -147,11 +148,12 @@ export default function Hero() {
             transition: "all 0.7s ease 0.5s",
           }}
         >
-          7 years engineering enterprise systems across fintech, healthcare, and proptech.
+          7 years engineering enterprise systems for{" "}
+          <span className="text-text">compliance, fintech &amp; banking</span>.
           Based in <span className="text-text">Johannesburg</span>, building with{" "}
-          <span className="text-text">.NET Core</span>,{" "}
+          <span className="text-text">.NET</span>,{" "}
           <span className="text-text">Angular</span> &{" "}
-          <span className="text-text">Flutter</span>.
+          <span className="text-text">microservices on AWS</span>.
         </p>
 
         {/* CTAs */}
@@ -212,7 +214,7 @@ export default function Hero() {
             { value: "7+", label: "Years Experience" },
             { value: "95%", label: "On-Time Delivery" },
             { value: "25%", label: "DB Performance Gain" },
-            { value: "4+", label: "Live SaaS Projects" },
+            { value: "8", label: "Projects Shipped" },
           ].map((stat) => (
             <div key={stat.label} className="group">
               <div

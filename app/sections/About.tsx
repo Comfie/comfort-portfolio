@@ -37,14 +37,17 @@ export default function About() {
               </p>
               <p>
                 Currently at{" "}
-                <span className="text-text font-medium">Luna Software Solutions</span>, I also build personal
-                projects at the intersection of AI, healthcare, and compliance automation — including
-                Ignacheck, an AI-powered compliance audit platform for financial institutions.
+                <span className="text-text font-medium">Luna Software Solutions</span>, I work on a
+                microservices compliance platform on the latest .NET — integrating Home Affairs,
+                local and international company registries, and OpenSanctions to power AI-driven
+                screening of companies and persons of interest — alongside a KYC platform upgrade
+                for a tier-1 banking client. I also take on independent engagements, most recently
+                delivering a property valuation system end to end for a 50-year-old valuation firm.
               </p>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-3">
-              {["Johannesburg, ZA", "AWS Cloud Practitioner", "Open to Remote"].map((tag) => (
+              {["Johannesburg, ZA", "AWS Certified Cloud Practitioner", "Open to Remote"].map((tag) => (
                 <span
                   key={tag}
                   className="font-mono text-xs text-accent border border-accent/30 bg-accent/5 px-3 py-1.5 tracking-wide"
