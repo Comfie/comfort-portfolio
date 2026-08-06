@@ -1,5 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { projects } from "../data/projects";
+
+// Derived from the project list so they cannot drift as projects are added.
+const projectCount = projects.length;
+const liveCount = projects.filter((p) => p.links.live).length;
 
 const roles = [
   "Full Stack Engineer",
@@ -212,9 +217,9 @@ export default function Hero() {
         >
           {[
             { value: "7+", label: "Years Experience" },
-            { value: "95%", label: "On-Time Delivery" },
+            { value: String(liveCount), label: "Live in Production" },
             { value: "25%", label: "DB Performance Gain" },
-            { value: "8", label: "Projects Shipped" },
+            { value: String(projectCount), label: "Projects Shipped" },
           ].map((stat) => (
             <div key={stat.label} className="group">
               <div
