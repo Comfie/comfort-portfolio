@@ -13,6 +13,8 @@ import Footer from "./components/Footer";
 
 export default function Home() {
   useEffect(() => {
+    document.documentElement.classList.add("js-reveal");
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
