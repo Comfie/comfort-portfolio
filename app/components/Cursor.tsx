@@ -1,17 +1,30 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function Cursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const followerRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
+
+  // Only run on devices with a precise pointer and no reduced-motion preference.
+  useEffect(() => {
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setEnabled(finePointer && !reduced);
+  }, []);
 
   useEffect(() => {
+    if (!enabled) return;
+
     const cursor = cursorRef.current;
     const follower = followerRef.current;
     if (!cursor || !follower) return;
 
-    let mouseX = 0, mouseY = 0;
-    let followerX = 0, followerY = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let followerX = 0;
+    let followerY = 0;
+    let frameId = 0;
 
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
@@ -25,7 +38,7 @@ export default function Cursor() {
       followerY += (mouseY - followerY - 18) * 0.12;
       follower.style.left = followerX + "px";
       follower.style.top = followerY + "px";
-      requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
     };
 
     const onMouseEnterLink = () => {
@@ -40,9 +53,11 @@ export default function Cursor() {
     };
 
     window.addEventListener("mousemove", onMouseMove);
-    animate();
+    frameId = requestAnimationFrame(animate);
 
-    const links = document.querySelectorAll("a, button, [data-hover]");
+    const links = Array.from(
+      document.querySelectorAll("a, button, [data-hover]")
+    );
     links.forEach((l) => {
       l.addEventListener("mouseenter", onMouseEnterLink);
       l.addEventListener("mouseleave", onMouseLeaveLink);
@@ -50,8 +65,15 @@ export default function Cursor() {
 
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
+      cancelAnimationFrame(frameId);
+      links.forEach((l) => {
+        l.removeEventListener("mouseenter", onMouseEnterLink);
+        l.removeEventListener("mouseleave", onMouseLeaveLink);
+      });
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <>

@@ -136,7 +136,7 @@ export default function Projects() {
         {/* Featured project */}
         <div className="reveal mb-8">
           <div
-            className="relative border border-accent/40 bg-surface p-8 md:p-12 group overflow-hidden cursor-none"
+            className="relative border border-accent/40 bg-surface p-8 md:p-12 group overflow-hidden"
             onMouseEnter={() => setHovered(0)}
             onMouseLeave={() => setHovered(null)}
             data-hover
@@ -193,7 +193,7 @@ export default function Projects() {
           {projects.slice(1).map((project, i) => (
             <div
               key={project.number}
-              className="relative border border-border bg-surface p-7 group hover:border-accent/40 transition-all duration-300 cursor-none overflow-hidden"
+              className="relative border border-border bg-surface p-7 group hover:border-accent/40 transition-all duration-300 overflow-hidden"
               onMouseEnter={() => setHovered(i + 1)}
               onMouseLeave={() => setHovered(null)}
               data-hover
