@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { projects } from "../data/projects";
 
 const statusColor: Record<string, string> = {
@@ -94,6 +95,16 @@ export default function Projects() {
                 </span>
               ))}
             </div>
+
+            {projects[0].caseStudy && (
+              <Link
+                href={`/work/${projects[0].slug}/`}
+                className="inline-flex items-center gap-2 font-display text-sm text-accent hover:text-text transition-colors mt-8"
+                style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700 }}
+              >
+                Read case study →
+              </Link>
+            )}
           </div>
         </div>
 
@@ -160,17 +171,28 @@ export default function Projects() {
                   </span>
                 )}
               </div>
-              {project.links.live && (
-                <a
-                  href={project.links.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-xs text-green-400 hover:text-green-300 transition-colors"
-                  style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
-                >
-                  ↗ View Live
-                </a>
-              )}
+              <div className="flex flex-wrap items-center gap-4">
+                {project.caseStudy && (
+                  <Link
+                    href={`/work/${project.slug}/`}
+                    className="inline-flex items-center gap-2 font-mono text-xs text-accent hover:text-text transition-colors"
+                    style={{ fontFamily: "var(--font-jetbrains), monospace" }}
+                  >
+                    Read case study →
+                  </Link>
+                )}
+                {project.links.live && (
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-xs text-green-400 hover:text-green-300 transition-colors"
+                    style={{ fontFamily: "var(--font-jetbrains), monospace" }}
+                  >
+                    ↗ View Live
+                  </a>
+                )}
+              </div>
             </div>
           ))}
         </div>
