@@ -43,7 +43,7 @@ export function caseStudyOgImage(slug: string) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          background: "#080808",
+          background: "#102336",
           padding: "80px",
         }}
       >
@@ -55,10 +55,10 @@ export function caseStudyOgImage(slug: string) {
             marginBottom: "28px",
           }}
         >
-          <div style={{ width: "48px", height: "3px", background: "#FF6B35" }} />
+          <div style={{ width: "48px", height: "3px", background: "#D6F590" }} />
           <div
             style={{
-              color: "#FF6B35",
+              color: "#D6F590",
               fontSize: "22px",
               letterSpacing: "0.2em",
               textTransform: "uppercase",
@@ -70,7 +70,7 @@ export function caseStudyOgImage(slug: string) {
 
         <div
           style={{
-            color: "#F2EDE4",
+            color: "#FFFFFF",
             fontSize: name.length > 34 ? "62px" : "82px",
             fontWeight: 800,
             lineHeight: 1.05,
@@ -82,7 +82,7 @@ export function caseStudyOgImage(slug: string) {
 
         <div
           style={{
-            color: "#F2EDE4",
+            color: "#FFFFFF",
             opacity: 0.6,
             fontSize: "32px",
             marginTop: "20px",
@@ -103,10 +103,10 @@ export function caseStudyOgImage(slug: string) {
             <div
               key={t}
               style={{
-                color: "#FF6B35",
+                color: "#D6F590",
                 fontSize: "24px",
-                border: "1px solid #FF6B3555",
-                background: "#FF6B3510",
+                border: "1px solid #D6F59055",
+                background: "#D6F59010",
                 padding: "8px 18px",
               }}
             >
@@ -117,7 +117,7 @@ export function caseStudyOgImage(slug: string) {
 
         <div
           style={{
-            color: "#F2EDE4",
+            color: "#FFFFFF",
             opacity: 0.45,
             fontSize: "26px",
             marginTop: "56px",

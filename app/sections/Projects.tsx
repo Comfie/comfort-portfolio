@@ -1,202 +1,79 @@
-"use client";
-import { useState } from "react";
 import Link from "next/link";
-import { projects } from "../data/projects";
-
-const statusColor: Record<string, string> = {
-  Live: "text-green-400 border-green-400/30 bg-green-400/5",
-  "In Development": "text-accent border-accent/30 bg-accent/5",
-  "Personal Project": "text-blue-400 border-blue-400/30 bg-blue-400/5",
-  Delivered: "text-purple-400 border-purple-400/30 bg-purple-400/5",
-};
+import { projects, type Project } from "../data/projects";
+import FeaturedWork from "../components/FeaturedWork";
 
 export default function Projects() {
-  const [hovered, setHovered] = useState<number | null>(null);
+  const selected = projects.filter((project) => project.highlight);
+  const additional = projects.filter((project) => !project.highlight);
 
   return (
-    <section id="projects" className="py-32 relative">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Label */}
-        <div className="reveal flex items-center gap-3 mb-16">
-          <span className="font-mono text-xs text-accent tracking-widest uppercase" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
-            04 / Projects
-          </span>
-          <span className="block flex-1 max-w-xs h-px bg-border" />
-        </div>
+    <section id="projects" className="section work" aria-labelledby="work-title">
+      <div className="shell">
+        <header className="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <p className="section-intro">The systems I led, the decisions I made and what changed in production.</p>
+        </header>
+        <FeaturedWork projects={selected.map(({ slug, name }) => ({ slug, name }))}>
+          {selected.map((project) => {
+            const metric = project.caseStudy?.metrics[0];
 
-        <div className="reveal mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h2
-            className="font-display"
-            style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800, fontSize: 'clamp(32px, 5vw, 56px)', lineHeight: 1.1 }}
-          >
-            Things I have
-            <span className="text-accent"> shipped.</span>
-          </h2>
-          <a
-            href="https://github.com/comfie"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-sm text-muted hover:text-accent transition-colors flex items-center gap-2"
-            style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
-          >
-            github.com/comfie →
-          </a>
-        </div>
-
-        {/* Featured project */}
-        <div className="reveal mb-8">
-          <div
-            className="relative border border-accent/40 bg-surface p-8 md:p-12 group overflow-hidden"
-            onMouseEnter={() => setHovered(0)}
-            onMouseLeave={() => setHovered(null)}
-            data-hover
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute top-0 left-0 right-0 h-px bg-accent" />
-
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-6">
+            return (
+              <article key={project.slug} className="featured-preview">
+                <div>
+                  <p className="project-context">{project.tagline}</p>
+                  <h3>{project.name}</h3>
+                  <p className="project-role">{project.caseStudy?.role}</p>
+                </div>
+                {metric && (
+                  <dl className="featured-metric">
+                    <div>
+                      <dt>{metric.label}</dt>
+                      <dd>{metric.value}</dd>
+                    </div>
+                  </dl>
+                )}
+                <p className="work-summary">{project.description}</p>
+                <ul className="featured-stack" aria-label="Key technologies">
+                  {project.stack.slice(0, 4).map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <ProjectActions project={project} />
+              </article>
+            );
+          })}
+        </FeaturedWork>
+        <h3 className="additional-title">More projects</h3>
+        <div className="additional-grid">
+          {additional.map((project) => (
+            <article key={project.slug} className="project-card">
               <div>
-                <div className="flex items-center gap-4 mb-3">
-                  <span className="font-mono text-xs text-accent/50" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
-                    {projects[0].number}
-                  </span>
-                  <span
-                    className={`font-mono text-xs px-2.5 py-1 border ${statusColor[projects[0].status]}`}
-                    style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
-                  >
-                    {projects[0].status}
-                  </span>
-                  <span className="font-mono text-xs text-accent/30 border border-accent/20 px-2 py-0.5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
-                    ★ Featured
-                  </span>
-                </div>
-                <h3
-                  className="font-display text-4xl font-800 text-text mb-1"
-                  style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 800 }}
-                >
-                  {projects[0].name}
-                </h3>
-                <p className="font-body text-muted text-lg">{projects[0].tagline}</p>
+                <p className="project-context">{project.status}</p>
+                <h4>{project.name}</h4>
+                <p>{project.description}</p>
               </div>
-            </div>
-
-            <p className="font-body text-muted/80 leading-relaxed max-w-2xl mb-8">
-              {projects[0].description}
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {projects[0].stack.map((s) => (
-                <span
-                  key={s}
-                  className="font-mono text-xs text-accent/70 border border-accent/20 bg-accent/5 px-2.5 py-1"
-                  style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-
-            {projects[0].caseStudy && (
-              <Link
-                href={`/work/${projects[0].slug}/`}
-                className="inline-flex items-center gap-2 font-display text-sm text-accent hover:text-text transition-colors mt-8"
-                style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700 }}
-              >
-                Read case study →
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* Grid projects */}
-        <div className="stagger grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.slice(1).map((project, i) => (
-            <div
-              key={project.number}
-              className="relative border border-border bg-surface p-7 group hover:border-accent/40 transition-all duration-300 overflow-hidden"
-              onMouseEnter={() => setHovered(i + 1)}
-              onMouseLeave={() => setHovered(null)}
-              data-hover
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-accent/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs text-muted/40" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
-                  {project.number}
-                </span>
-                <div className="flex items-center gap-2">
-                  {project.highlight && (
-                    <span className="font-mono text-xs text-accent/30 border border-accent/20 px-2 py-0.5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
-                      ★ Featured
-                    </span>
-                  )}
-                  <span
-                    className={`font-mono text-xs px-2 py-0.5 border ${statusColor[project.status]}`}
-                    style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
-                  >
-                    {project.status}
-                  </span>
-                  {project.links.live && project.status !== "Live" && (
-                    <span className="font-mono text-xs px-2 py-0.5 border text-green-400 border-green-400/30 bg-green-400/5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
-                      Live
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <h3
-                className="font-display text-xl font-700 text-text mb-1 group-hover:text-accent transition-colors"
-                style={{ fontFamily: 'var(--font-syne), sans-serif', fontWeight: 700 }}
-              >
-                {project.name}
-              </h3>
-              <p className="font-body text-muted text-sm mb-4">{project.tagline}</p>
-              <p className="font-body text-muted/70 text-sm leading-relaxed mb-6 line-clamp-3">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {project.stack.slice(0, 4).map((s) => (
-                  <span
-                    key={s}
-                    className="font-mono text-xs text-text/40 bg-dim px-2 py-0.5"
-                    style={{ fontFamily: 'var(--font-jetbrains), monospace' }}
-                  >
-                    {s}
-                  </span>
-                ))}
-                {project.stack.length > 4 && (
-                  <span className="font-mono text-xs text-muted/40 px-2 py-0.5" style={{ fontFamily: 'var(--font-jetbrains), monospace' }}>
-                    +{project.stack.length - 4} more
-                  </span>
-                )}
-              </div>
-              <div className="flex flex-wrap items-center gap-4">
-                {project.caseStudy && (
-                  <Link
-                    href={`/work/${project.slug}/`}
-                    className="inline-flex items-center gap-2 font-mono text-xs text-accent hover:text-text transition-colors"
-                    style={{ fontFamily: "var(--font-jetbrains), monospace" }}
-                  >
-                    Read case study →
-                  </Link>
-                )}
-                {project.links.live && (
-                  <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-mono text-xs text-green-400 hover:text-green-300 transition-colors"
-                    style={{ fontFamily: "var(--font-jetbrains), monospace" }}
-                  >
-                    ↗ View Live
-                  </a>
-                )}
-              </div>
-            </div>
+              <ProjectActions project={project} />
+            </article>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function ProjectActions({ project }: { project: Project }) {
+  if (!project.caseStudy && !project.links.live) return null;
+
+  return (
+    <div className="project-actions">
+      {project.caseStudy && (
+        <Link href={`/work/${project.slug}/`} aria-label={`Read case study: ${project.name}`}>
+          Read case study <span aria-hidden="true">↗</span>
+        </Link>
+      )}
+      {project.links.live && (
+        <a href={project.links.live} aria-label={`Visit ${project.name}`}>
+          Visit site <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
   );
 }

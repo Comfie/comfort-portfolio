@@ -1,43 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "./lib/site";
-import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_NAME, SITE_ROLE, SITE_TITLE, SITE_URL } from "./lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: [
-    "Comfort Nyatsine",
-    "Full Stack Developer",
-    "Senior Developer",
-    ".NET",
-    "Angular",
-    "Microservices",
-    "Compliance Engineering",
-    "Johannesburg",
-    "South Africa",
+    "Comfort Nyatsine", "Senior Full Stack Engineer", "Technical Lead", "C#", ".NET",
+    "Angular", "AWS", "Event-Driven Systems", "RegTech", "Johannesburg",
   ],
   authors: [{ name: SITE_NAME }],
   alternates: { canonical: "/" },
@@ -60,30 +31,23 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_NAME,
-  jobTitle: "Senior Full Stack Software Engineer",
+  jobTitle: SITE_ROLE,
   url: SITE_URL,
-  email: "mailto:comfynyatsine@gmail.com",
+  email: `mailto:${EMAIL}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Johannesburg",
     addressCountry: "ZA",
   },
-  sameAs: [
-    "https://github.com/comfie",
-    "https://www.linkedin.com/in/comfort-nyatsine/",
-  ],
+  sameAs: [LINKEDIN_URL, GITHUB_URL],
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${syne.variable} ${dmSans.variable} ${jetbrains.variable}`}
-    >
-      <body className="noise">
+    <html lang="en-ZA">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
