@@ -19,7 +19,7 @@ Open [http://localhost:3000](http://localhost:3000).
 npm run build
 ```
 
-Next.js writes the static site to `out/`. Vercel serves the generated social preview images and favicon with the headers in `vercel.json`.
+Next.js writes the static site to `out/`. Vercel serves the generated social preview images with the headers in `vercel.json`. The favicon is a static image at `app/icon.png`.
 
 ## Update content
 
